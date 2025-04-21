@@ -4,10 +4,46 @@
 Note: There are several seeders that will input required entries into the database if the database does **not** contain any entries
 This includes a default **Technician** account that is required to log in to MESS and to start creating WorkInstructions, Users, etc.
 
-#### NOTE: Ensure that once the application has a database connection that you **Change Default Technician Password.**
+#### Ensure that once the application has a database connection that you **Change Default Technician Password.**
 
-### Initial Project Setup
-// TODO
+### (Linux/Ubuntu) Initial Project Setup
+For more information on installation we followed this tutorial from [Microsoft](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-install?tabs=dotnet9&pivots=os-linux-ubuntu-2404)
+
+##### This tutorial utilizes Ubuntu version **24.04**
+To list Ubuntu version use:
+```bash
+cat /etc/*ease
+```
+
+
+#### .NET Setup
+Currently MESS utilizes .NET 9.0.200 as of 4/21/2025
+
+##### Note: The SDK installs both the SDK itself and the **runtime**. If you are developing MESS ensure the SDK is installed. If you are only deploying the application install either the SDK or only the **ASP.NET Core Runtime**
+
+- Check if the .NET SDK is already installed
+```bash
+dotnet --list-sdks
+```
+
+- Check if the .NET Runtime is already installed
+```bash
+dotnet --list-runtimes
+```
+
+If you need to install either the SDK or the Runtime please follow this tutorial from [Microsoft](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-install?tabs=dotnet9&pivots=os-linux-ubuntu-2404)
+
+#### Web Server
+1.
+
+```bash
+
+```
+
+#### Database
+
+### (Windows) Initial Project Setup To Be Implemented
+...
 
 ## EF Core (Common Database Interactions)
 **NOTE:** *For both of these commands you must be in the MESS.Data directory, otherwise you must specify the base project as well.*
@@ -30,6 +66,7 @@ we have opted to utilize the .NET *Secret Manager* for development purposes.
 For more information see [.NET Secret Manager](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets?view=aspnetcore-9.0&tabs=linux)
 
 ### Quick Start
+NOTE: If you are deploying to production you should **not** use the Secret Manager.
 In terms of the MESS project you should not have to initial the Secret Manager since it will
 already be in each appropriate project. However, in the case that the Secret Manager is being
 redone use the following command:
