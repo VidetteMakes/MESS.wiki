@@ -33,11 +33,27 @@ dotnet --list-runtimes
 
 If you need to install either the SDK or the Runtime please follow this tutorial from [Microsoft](https://learn.microsoft.com/en-us/dotnet/core/install/linux-ubuntu-install?tabs=dotnet9&pivots=os-linux-ubuntu-2404)
 
-#### Web Server
-1.
+#### Deployment (Ubuntu)
+##### Setup production environment variables.
+The method used in this quick start is **not** recommended for production environments but it will suffice for ensuring the application runs on your machine.
 
+1. Alter the bashrc file for the host user account
 ```bash
+sudo nano ~/.bashrc
+```
 
+2. Add the following lines
+```bash
+export ASPNETCORE_ENVIRONMENT="Production"
+export ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
+
+export ASPNETCORE_ENVIRONMENT="Development"
+export ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
+```
+
+3. Save the file and source it
+```bash
+source ~/.bashrc
 ```
 
 #### Database
