@@ -1,4 +1,4 @@
-# Getting Started with MESS (Manufacturing Execution Software System)
+# General Information regarding MESS (Manufacturing Execution Software System)
 
 ## Overview
 
@@ -22,4 +22,6 @@
 * A basic understanding of SQL (Structured Query Language) and SQL Server
 
 ### System Requirements
-// TODO
+* Dual-Core CPU
+* 2GB RAM
+* High Speed bandwidth
