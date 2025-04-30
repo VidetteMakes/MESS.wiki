@@ -55,6 +55,16 @@ dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor
 At this stage MESS is ready for development, but before you start the project it is important to note that there are several seeders that will populate the SQL Server database with test data. This includes a default TechnicianUser, along with an assortment of test Products, WorkInstructions, Parts, etc.
 The seeders only run when the tables have no entries in them, but they are independent of each other. So if the Users table has 5 users, but you decide to wipe out the Work Instructions table, the seeder will populate the Work Instructions table but not the Users table.
 
+
+### Wiping the Database
+Upon deletion of the Docker container ALL data will be lost. This can be avoided with the use of **Volumes** but this guide will not show how. For a quick start of all the steps above here is the Docker run command which will setup the SQL Server database with all the configurations preset EXCEPT for the password which you will have to set:
+
+```txt
+docker run --hostname=3354685396dc --user=mssql --env=ACCEPT_EULA=Y --env=MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE --env=MSSQL_PID=Evaluation --env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin --env=MSSQL_RPC_PORT=135 --env=CONFIG_EDGE_BUILD= --network=bridge -p 1433:1433 --restart=no --label='com.microsoft.product=Microsoft SQL Server' --label='com.microsoft.version=16.0.4085.2' --label='org.opencontainers.image.ref.name=ubuntu' --label='org.opencontainers.image.version=22.04' --label='vendor=Microsoft' --runtime=runc -d mcr.microsoft.com/mssql/server:2022-preview-ubuntu-22.04
+```
+
+After running this command you will also need to follow step 5 again to reapply the migrations.
+
 #### IDE
 For the MESS application the IDE should not matter. During initial development the team used a variety of Open Source Compliant IDE's and Editors including:
 - Visual Studio Community
