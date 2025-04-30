@@ -19,7 +19,19 @@ docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE"
 ```
 
 ### 3. Connecting to the Database
-To connect to the database locally refer to the section on setting up environment variables and secrets. The connection string within the secrets file should look like:
+To connect to the database locally ensure that you have setup the connection string. For instructions on how to do so please refer to the section on setting up environment variables and secrets.
+
+At this stage if the Docker container has no errors and is running, you should be able to connect to the SQL Server instance with a 3rd party tool such as:
+
+* SQL Server Management Studio
+* Azure Data Manager
+* IDE Database Extensions
+
+If you are unable to connect to the database at this stage, ensure that the Docker instance has no errors.
+
+
+### 4. Connection String
+The connection string within the secrets file should look like:
 
 ```json
   "ConnectionStrings:MESSConnection": "Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;"
@@ -27,7 +39,17 @@ To connect to the database locally refer to the section on setting up environmen
 
 NOTE: If you recieve an error when attempting to apply the Entity Framework Core migrations you may have to manually create the _MESS_Data_ database within the SQL Server instance. You should be able to use an IDE database extension, SQL Server Management Studio, or some other database tool to alter the instance.
 
-Once you have the connection string set
+#### 5. Applying Database Migrations
+Once the connection string is set, you will need to update the database with 2 sets of migrations. The first being **ApplicationContext** which contains the database logic for the domain of MESS. And the second being **UserContext** which contains the models for Microsoft's Identity, and is required for authentication and authorization.
+
+To apply these migrations run the following commands in the _MESS.Data_ project in the CLI.
+
+```bash
+cd MESS.Data
+
+dotnet ef database update --context ApplicationContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
+dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
+```
 
 
 #### IDE
