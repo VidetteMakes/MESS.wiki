@@ -45,6 +45,11 @@ Currently Technicians are able to edit the following fields:
 * Action Order
 
 ***
+
+#### Colors
+Currently MESS will not apply any CSS color attribute if the color is deemed to be **Black**. This is done since there have been scenarios where a cell will only have bold or italics applied, yet it has an arbitrary color value applied. This then disables dark/light mode for that cell in particular.
+
+***
 #### Known Limitations
 * Currently there is no way to manually create a Work Instruction without first importing one via an Excel spreadsheet (.XLSX).
 
