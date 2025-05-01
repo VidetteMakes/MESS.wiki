@@ -43,6 +43,12 @@ sudo nano ~/.bashrc
 ```
 
 2. Add the following lines
+
+The connection strings should look something like:
+```txt
+Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;
+```
+
 ```bash
 export ASPNETCORE_ENVIRONMENT="Production"
 export ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
@@ -57,6 +63,7 @@ source ~/.bashrc
 ```
 
 #### Database
+For database setup MESS uses SQL Server as its SQL provider. In terms of setting up the database itself, we leave up to the user since there are a variety of different methods on how to setup a SQL Server database. However, if you are simply wanting to test MESS in a production environment please refer to the database setup within the **Local Development** section of this WiKi as it will guide you on how to setup a Dockerized SQL Server instance.
 
 ### (Windows) Initial Project Setup To Be Implemented
 ...
