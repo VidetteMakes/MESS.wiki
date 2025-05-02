@@ -35,26 +35,26 @@ If you need to install either the SDK or the Runtime please follow this tutorial
 
 #### Deployment (Ubuntu)
 ##### Setup production environment variables.
-The method used in this quick start is **not** recommended for production environments but it will suffice for ensuring the application runs on your machine.
 
-1. Alter the bashrc file for the host user account
+### Create an environment file
 ```bash
-sudo nano ~/.bashrc
+sudo mkdir /etc/mess
+sudo nano /etc/mess/env
 ```
 
-2. Add the following lines
+2. Add the following lines to the */etc/mess/env* file
+
+```bash
+ASPNETCORE_ENVIRONMENT="Production"
+ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
+
+ASPNETCORE_ENVIRONMENT="Development"
+ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
+```
 
 The connection strings should look something like:
 ```txt
 Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;
-```
-
-```bash
-export ASPNETCORE_ENVIRONMENT="Production"
-export ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
-
-export ASPNETCORE_ENVIRONMENT="Development"
-export ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
 ```
 
 3. Save the file and source it
@@ -110,10 +110,18 @@ exit
 # Login as the new user to refresh the shell
 ```
 
-
-
 ### Install Nginx
 For this guide we will be using Nginx, but the same outcome can be reached with Apache or any other web server.
+Using this guide: https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/
+Please install Nginx for the OS that MESS will be hosted on.
+
+
+### Cloning the repository
+Within a directory on the newly created users account, run the following command to clone the MESS repository.
+
+```bash
+git clone https://github.com/SensitTechnologies/MESS.git
+```
 
 
 
