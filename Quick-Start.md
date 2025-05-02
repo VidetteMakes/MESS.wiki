@@ -82,6 +82,13 @@ sudo addgroup GROUPNAME
 sudo useradd -m -g GROUPNAME USERNAME
 ```
 
+### Setting Password
+Use the following command to set the password for the user.
+
+```bash
+sudo passwd USERNAME
+```
+
 ### 1. Navigate to the project directory
 ```bash
 cd /MESS/MESS
