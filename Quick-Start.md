@@ -198,6 +198,55 @@ WantedBy=multi-user.target
 NOTE: The sudo user should not be hosting this web application as this can lead to security vulnerabilities. Ideally there should be a designated user that is created for this task.
 
 
+### Enable & Start MESS Service
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable mess.service
+sudo systemctl start mess.service
+```
+
+Note: If you want to check the status of this service use the following command:
+
+```bash
+sudo systemctl status mess.service
+```
+
+### Reverse Proxy
+Note: For the reverse proxy to work effectively it will require a registered domain name.
+
+### Remove contents of default Nginx file
+```bash
+sudo nano /etc/nginx/sites-available/default
+```
+Replace the entire file contents with the following:
+
+```txt
+map $http_connection $connection_upgrade {
+  "~*Upgrade" $http_connection;
+  default keep-alive;
+}
+
+server {
+  listen        80;
+  server_name   example.com *.example.com;
+  location / {
+      proxy_pass         http://127.0.0.1:5000/;
+      proxy_http_version 1.1;
+      proxy_set_header   Upgrade $http_upgrade;
+      proxy_set_header   Connection $connection_upgrade;
+      proxy_set_header   Host $host;
+      proxy_cache_bypass $http_upgrade;
+      proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header   X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+### Restart Nginx Service
+
+```bash
+sudo systemctl restart nginx.service
+```
 
 
 
