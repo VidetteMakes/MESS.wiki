@@ -89,6 +89,34 @@ Use the following command to set the password for the user.
 sudo passwd USERNAME
 ```
 
+### Switching Users
+Use the following command to switch to the newly created user.
+
+```bash
+su USERNAME
+```
+
+### Applying Bash Shell (Optional)
+When creating a new user, you may notice that the shell experience is different. This is due to the way that Ubuntu creates new users. To change this simply run the following commands while logged in as the new user.
+
+```bash
+chsh
+
+# Enter the user's password when prompted
+/bin/bash
+
+exit
+
+# Login as the new user to refresh the shell
+```
+
+
+
+### Install Nginx
+For this guide we will be using Nginx, but the same outcome can be reached with Apache or any other web server.
+
+
+
 ### 1. Navigate to the project directory
 ```bash
 cd /MESS/MESS
