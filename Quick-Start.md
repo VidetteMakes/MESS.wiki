@@ -1,4 +1,4 @@
-# Quick Start
+# Deployment
 ### Startup
 
 Note: There are several seeders that will input required entries into the database if the database does **not** contain any entries
@@ -61,6 +61,58 @@ export ConnectionStrings__MESSConnection="ENTER_CONNECTION_STRING_HERE"
 ```bash
 source ~/.bashrc
 ```
+
+### Publish
+There are several ways to publish the application for deployment. Some of these options include building the source on a separate machine and then copying the files over. Another option is to clone the repo onto the hosting server and to build directly on the hosting server (not recommended for production environment). This guide will be compatible with either option.
+
+NOTE: It is common practice to create a dedicated user for hosting purposes. This guide will demonstrate how to create a user and group for permissions.
+
+### Creating New Group (OPTIONAL)
+Where GROUPNAME is to be replaced with the desired name of the group for the user.
+```bash
+sudo addgroup GROUPNAME
+```
+
+### Creating New User (OPTIONAL)
+
+-m Creates a directory for the new user
+-g Assigns the new user to the group. Note that if you did not create a group before or do not want to add this user to a group ignore the _-g GROUPNAME_ flag
+
+```bash
+sudo useradd -m -g GROUPNAME USERNAME
+```
+
+### 1. Navigate to the project directory
+```bash
+cd /MESS/MESS
+```
+
+### 2. Run the build
+```bash
+dotnet build --configuration Release
+```
+This will build MESS for production. It will store the build files (including the dll) in the following directory: MESS/MESS/MESS.Blazor/bin/Release/net9.0/publish
+
+### 3. Copy build output
+After running the production build, you will need to copy the entirety of the /bin/Release/net9.0/publish directory to a directory within /var/www/
+
+The command will look something along the lines of:
+NOTE: Some of the following commands may require sudo priveleges.
+
+```bash
+mkdir /var/www/MESS_PRODUCTION
+
+cp /MESS/MESS/MESS.Blazor/bin/Release/net9.0/publish /var/www/MESS_PRODUCTION
+```
+
+### 4. Directory Permissions
+For Linux there are a variety of methods to achieve this. For this guide we will simply use *chown* to change the owner of the directory to be the current user.
+
+NOTE: The sudo user should not be hosting this web application as this can lead to security vulnerabilities. Ideally there should be a designated user that is created for this task.
+
+
+
+
 
 #### Database
 For database setup MESS uses SQL Server as its SQL provider. In terms of setting up the database itself, we leave up to the user since there are a variety of different methods on how to setup a SQL Server database. However, if you are simply wanting to test MESS in a production environment please refer to the database setup within the **Local Development** section of this WiKi as it will guide you on how to setup a Dockerized SQL Server instance.
