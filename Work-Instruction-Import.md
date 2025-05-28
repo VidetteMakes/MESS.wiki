@@ -18,7 +18,7 @@ The Work Instruction within MESS has the following structure:
 
 ***
 #### Work Instruction "Actions" Information
-The "Actions" of a Work Instruction are items that contain some form of content for the Operator to view. Currently MESS supports 2 Actions the **Step** and the **Part**.
+The "Actions" of a Work Instruction are items that contain some form of content for the Operator to view. Currently MESS supports 2 Actions, the **Step** and the **Part**.
 
 ##### Step
 A Step in MESS is the primary Action that contains both Primary and Secondary content in text format. It also has **Failure/Success** buttons to indicate the status of a Step. Note: These values are saved within the database. If an Operator were to select either Success or Failure, deselect that option and select again, the most recent time value is recorded.
@@ -27,7 +27,7 @@ A Step in MESS is the primary Action that contains both Primary and Secondary co
 A Step contains _Primary content_ which is **always** shown to the Operator.
 
 ##### Secondary Content (Optional)
-A Step also contains Secondary or sometimes referred to as _Optional _content. This section has the ability to be hidden by the Operator through a button on the Production Log creation page (Expand/Collapse).
+A Step also contains Secondary or sometimes referred to as _Optional_ content. This section has the ability to be hidden by the Operator through a button on the Production Log creation page (Expand/Collapse).
 
 Note: Both Primary and Secondary content can contain _text, images, hyperlinks_, and _rich-text._
 
@@ -52,6 +52,6 @@ Currently MESS will not apply any CSS color attribute if the color is deemed to 
 ***
 #### Known Limitations
 * Currently there is no way to manually create a Work Instruction without first importing one via an Excel spreadsheet (.XLSX).
-
+* Part entry for a work instruction can be defined in the traceable parts list on a Excel spreadsheet. However, their position in the work instruction will default at Action position 0 (the top of the work instruction).
 
 ***
