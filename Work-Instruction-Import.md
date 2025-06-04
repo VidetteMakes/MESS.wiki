@@ -50,6 +50,10 @@ Currently Technicians are able to edit the following fields:
 Currently MESS will not apply any CSS color attribute if the color is deemed to be **Black**. This is done since there have been scenarios where a cell will only have bold or italics applied, yet it has an arbitrary color value applied. This then disables dark/light mode for that cell in particular.
 
 ***
+#### How to Create a Work Instruction Spreadsheet for Import
+Navigate to the [sample work instruction spreadsheet folder](https://github.com/SensitTechnologies/MESS/tree/main/MESS/MESS.Data/TestData/WorkInstructions) located within the MESS repository. There, you will find sample spreadsheets you can edit using any XLSX compatible spreadsheet editor to create your own work instructions for import within Phoebe. It is important to remember that **pictures must be placed in one of the two media columns, not over them**. This means **you should be able to freely drag around the image** The only requirement is that **the image's top left corner is over the media cell of your choice**. It is possible to have multiple images within one cell and have more than two pictures for a production log step.
+
+***
 #### Known Limitations
 * Currently there is no way to manually create a Work Instruction without first importing one via an Excel spreadsheet (.XLSX).
 * Part entry for a work instruction can be defined in the traceable parts list on a Excel spreadsheet. However, their position in the work instruction will default at Action position 0 (the top of the work instruction).
