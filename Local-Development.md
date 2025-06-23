@@ -42,6 +42,11 @@ NOTE: If you recieve an error when attempting to apply the Entity Framework Core
 ### 5. Applying Database Migrations
 Once the connection string is set, you will need to update the database with 2 sets of migrations. The first being **ApplicationContext** which contains the database logic for the domain of MESS. And the second being **UserContext** which contains the models for Microsoft's Identity, and is required for authentication and authorization.
 
+Note:  On Windows, you may need to run this first:
+```bash
+dotnet tool install --global dotnet-ef
+```
+
 To apply these migrations run the following commands in the _MESS.Data_ project in the CLI.
 
 ```bash
