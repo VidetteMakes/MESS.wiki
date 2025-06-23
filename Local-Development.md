@@ -31,6 +31,12 @@ If you are unable to connect to the database at this stage, ensure that the Dock
 
 
 ### 4. Connection String
+In new development environments, use the following command to set a user secret (substituting a secure and complicated password):
+
+```shell
+dotnet user-secrets set "ConnectionStrings:MESSConnection" "Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;"
+```
+
 The connection string within the secrets file should look like (note that SQL Server requires complex passwords so you'll need to replace "ENTER_YOUR_DB_PASSWORD_HERE" with a secure and complicated password):
 
 ```json
@@ -39,11 +45,6 @@ The connection string within the secrets file should look like (note that SQL Se
 
 NOTE: If you recieve an error when attempting to apply the Entity Framework Core migrations you may have to manually create the _MESS_Data_ database within the SQL Server instance. You should be able to use an IDE database extension, SQL Server Management Studio, or some other database tool to alter the instance.
 
-In new development environments, use the following command to set a user secret (substituting a secure and complicated password):
-
-```shell
-dotnet user-secrets set "ConnectionStrings:MESSConnection" "Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;"
-```
 
 ### 5. Applying Database Migrations
 Once the connection string is set, you will need to update the database with 2 sets of migrations. The first being **ApplicationContext** which contains the database logic for the domain of MESS. And the second being **UserContext** which contains the models for Microsoft's Identity, and is required for authentication and authorization.
