@@ -39,10 +39,7 @@ The connection string within the secrets file should look like (note that SQL Se
 
 NOTE: If you recieve an error when attempting to apply the Entity Framework Core migrations you may have to manually create the _MESS_Data_ database within the SQL Server instance. You should be able to use an IDE database extension, SQL Server Management Studio, or some other database tool to alter the instance.
 
-NOTE: If you are deploying to production you should **not** use the Secret Manager.
-In terms of the MESS project you should not have to initial the Secret Manager since it will
-already be in each appropriate project. However, in the case that the Secret Manager is being
-redone use the following command (substituting a secure and complicated password):
+In new development environments, use the following command to set a user secret (substituting a secure and complicated password):
 
 ```shell
 dotnet user-secrets set "ConnectionStrings:MESSConnection" "Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;"
