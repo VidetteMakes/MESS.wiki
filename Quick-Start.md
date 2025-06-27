@@ -260,7 +260,7 @@ For database setup MESS uses SQL Server as its SQL provider. In terms of setting
 **NOTE:** *For both of these commands you must be in the MESS.Data directory, otherwise you must specify the base project as well.*
 #### Migrations
 ```shell
-dotnet ef migrations add "MIGRATION_NAME" --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
+dotnet ef migrations add "MIGRATION_NAME" --context ApplicationContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 ```
 
 #### Updates
