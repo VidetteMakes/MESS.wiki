@@ -265,7 +265,7 @@ dotnet ef migrations add "MIGRATION_NAME" --context ApplicationContext --startup
 
 #### Updates
 ```shell
-dotnet ef database update --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
+dotnet ef database update --context ApplicationContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 ```
 
 
