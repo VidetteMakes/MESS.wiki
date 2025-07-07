@@ -1,4 +1,4 @@
-# Deployment
+# Quick Start for Linux Deployment
 ### Startup
 
 Note: There are several seeders that will input required entries into the database if the database does **not** contain any entries
