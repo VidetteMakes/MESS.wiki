@@ -15,10 +15,12 @@ These commands come from the [Docker Hub for SQL Server](https://hub.docker.com/
 
 This command will download and start a Docker instance of a **SQL Server version 2022** on the **Linux Ubuntu 22.04** OS
 
-**NOTE: SQL Server requires complex passwords so you'll need to replace `ENTER_YOUR_DB_PASSWORD_HERE` with a secure and complicated password.**
+SQL Server requires complex passwords so you'll need to replace `ENTER_YOUR_DB_PASSWORD_HERE` with a secure and complicated password.
+
 ```bash
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE" -e "MSSQL_PID=Evaluation" -p 1433:1433  --name MESS_Data -d mcr.microsoft.com/mssql/server:2022-preview-ubuntu-22.04
 ```
+NOTE: SQL Server password requirements can be found [here](https://learn.microsoft.com/en-us/sql/relational-databases/security/password-policy?view=sql-server-ver17).
 
 ### 3. Connecting to the Database
 To connect to the database locally ensure that you have setup the connection string. For instructions on how to do so please refer to the section on setting up environment variables and secrets.
