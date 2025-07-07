@@ -63,12 +63,10 @@ dotnet tool install --global dotnet-ef
 To apply these migrations run the following commands in the _MESS.Data_ project in the CLI.
 
 ```bash
-cd MESS.Data
-
 dotnet ef database update --context ApplicationContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 ```
-
+Note: When applying database migrations, if you encounter an error saying "Invalid Object Name" you may have to run the other update command first and then try agian. 
 ### 7. Seeders
 At this stage MESS is ready for development, but before you start the project it is important to note that there are several seeders that will populate the SQL Server database with test data. This includes a default TechnicianUser, along with an assortment of test Products, WorkInstructions, Parts, etc.
 The seeders only run when the tables have no entries in them, but they are independent of each other. So if the Users table has 5 users, but you decide to wipe out the Work Instructions table, the seeder will populate the Work Instructions table but not the Users table. To run MESS, simply run the Blazor project from within your IDE.
