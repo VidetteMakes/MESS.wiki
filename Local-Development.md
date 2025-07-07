@@ -37,7 +37,7 @@ If you are unable to connect to the database at this stage, ensure that the Dock
 At this point you can make a new project in your IDE of choice and clone MESS repository during its creation. This process will vary depending upon your development environment.
 
 ### 5. Connection String
-In new development environments, use the following command to set a user secret (remember to use your database password from earlier):
+In new development environments, navigate to the MESS.Data directory and use the following command to set a user secret (remember to use your database password from earlier):
 
 ```shell
 dotnet user-secrets set "ConnectionStrings:MESSConnection" "Server=localhost; Database=MESS_Data; User Id=sa; Password=ENTER_YOUR_DB_PASSWORD_HERE; TrustServerCertificate=True;"
