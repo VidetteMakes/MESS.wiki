@@ -31,8 +31,10 @@ At this stage if the Docker container has no errors and is running, you should b
 
 If you are unable to connect to the database at this stage, ensure that the Docker instance has no errors.
 
+### 4. Cloning the Repository
+At this point you can make a new project in your IDE of choice and clone MESS repository during its creation. This process will vary depending upon your development environment.
 
-### 4. Connection String
+### 5. Connection String
 In new development environments, use the following command to set a user secret (remember to use your database password from earlier):
 
 ```shell
@@ -48,7 +50,7 @@ The connection string within the secrets file should look like:
 NOTE: If you recieve an error when attempting to apply the Entity Framework Core migrations you may have to manually create the _MESS_Data_ database within the SQL Server instance. You should be able to use an IDE database extension, SQL Server Management Studio, or some other database tool to alter the instance.
 
 
-### 5. Applying Database Migrations
+### 6. Applying Database Migrations
 Once the connection string is set, you will need to update the database with 2 sets of migrations. The first being **ApplicationContext** which contains the database logic for the domain of MESS. And the second being **UserContext** which contains the models for Microsoft's Identity, and is required for authentication and authorization.
 
 Note:  On Windows, you may need to run this first:
@@ -65,7 +67,7 @@ dotnet ef database update --context ApplicationContext --startup-project ..\MESS
 dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 ```
 
-### 6. Seeders
+### 7. Seeders
 At this stage MESS is ready for development, but before you start the project it is important to note that there are several seeders that will populate the SQL Server database with test data. This includes a default TechnicianUser, along with an assortment of test Products, WorkInstructions, Parts, etc.
 The seeders only run when the tables have no entries in them, but they are independent of each other. So if the Users table has 5 users, but you decide to wipe out the Work Instructions table, the seeder will populate the Work Instructions table but not the Users table.
 
