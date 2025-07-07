@@ -71,7 +71,7 @@ dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor
 
 ### 7. Seeders
 At this stage MESS is ready for development, but before you start the project it is important to note that there are several seeders that will populate the SQL Server database with test data. This includes a default TechnicianUser, along with an assortment of test Products, WorkInstructions, Parts, etc.
-The seeders only run when the tables have no entries in them, but they are independent of each other. So if the Users table has 5 users, but you decide to wipe out the Work Instructions table, the seeder will populate the Work Instructions table but not the Users table.
+The seeders only run when the tables have no entries in them, but they are independent of each other. So if the Users table has 5 users, but you decide to wipe out the Work Instructions table, the seeder will populate the Work Instructions table but not the Users table. To run MESS, simply run the Blazor project from within your IDE.
 
 
 ### Wiping the Database
