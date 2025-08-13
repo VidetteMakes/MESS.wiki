@@ -8,7 +8,7 @@ One part of Phoebe is the **Products** page. It is used for...
 
 Below is a screenshot of the Phoebe **Products** page.
 
-<img width="1406" alt="image" src="https://github.com/user-attachments/assets/a5534d2b-5436-45fc-9593-e16d5215fd96" />
+<img width="3024" alt="image" src="https://github.com/user-attachments/assets/1f4f31f5-7c9e-4398-8481-0b9f107a8478" />
 
 ## Editing Products
 Within the main table on this page all information is editable. However, changes made here can only be saved by making a new product from the edited data. This is done by simply pushing the **Create New Product from Edited Data** button for the row you are editing. Not being able to directly edit products is to ensure that no product can be deleted after creation as there may be production logs associated with it. To make a product not visible to line operators, the checkbox under the **Active** column can be selected.
