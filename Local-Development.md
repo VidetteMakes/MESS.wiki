@@ -73,7 +73,7 @@ To apply these migrations run the following commands in the _MESS.Data_ project 
 dotnet ef database update --context ApplicationContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 ```
-##### macOS Apple Silicon (M1/M2/M3) and ARM-based systems:
+##### macOS Apple Silicon (M1,etc.) and ARM-based systems:
 ```bash
 dotnet ef database update --context ApplicationContext --startup-project ../MESS.Blazor/MESS.Blazor.csproj
 dotnet ef database update --context UserContext --startup-project ../MESS.Blazor/MESS.Blazor.csproj
