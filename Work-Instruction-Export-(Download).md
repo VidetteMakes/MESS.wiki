@@ -1,5 +1,3 @@
-# Work Instruction Export (Download)
-
 ### Overview
 Below is a screenshot of the Phoebe **Work Instruction Export** Dialog Box.
 
