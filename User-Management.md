@@ -1,4 +1,3 @@
-# User Management
 ## Overview
 Technicians are permitted to create, edit, delete, and lock operators from this page. 
 
