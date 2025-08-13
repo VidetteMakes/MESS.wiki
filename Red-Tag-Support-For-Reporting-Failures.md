@@ -9,17 +9,6 @@ Currently, printing is performed using a Brother PT-P700 label printer.
 
 ---
 
-## Access & Integration
-
-* **Injected Services:**
-
-  * `IProductionLogEventService` — Provides current product and work instruction details.
-  * `IJSRuntime` — Handles JavaScript interop for printing.
-  * `AuthenticationStateProvider` — Retrieves operator identity from authentication claims.
-* **JavaScript Module:** `/Scripts/RedTagDialog.js` — Handles print formatting and execution.
-
----
-
 ## Main Features
 
 ### 1. Tag Information Display
