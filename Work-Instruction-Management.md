@@ -1,5 +1,3 @@
-# Work Instruction Management Page
-
 ## Overview
 
 The **WorkInstructionManager** page provides a complete UI for creating, editing, deleting, importing, and managing **Work Instructions** associated with products.
