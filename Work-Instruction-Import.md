@@ -4,6 +4,10 @@
 * There is no way to manually **delete** a Work Instruction once it has been used in the Production process. Essentially meaning once a Production Log has been created using this Work Instruction you can no longer delete the Instruction through the Phoebe interface. This is done on purpose to preserve the integrity of the data. **However if there is ever a reason to delete a Work Instruction that has been used in the Production Process, you will have to dump the SQL database and delete the data manually**
 * When you alter a Work Instruction you are creating a **copy** of that Instruction to preserve data integrity
 ***
+### Overview
+Below is a screenshot of the Phoebe **Work Instruction Import** Dialog Box.
+
+<img width="3024" alt="image" src="https://github.com/user-attachments/assets/27fda490-5d3f-407e-b031-18c6b0ece76c" />
 
 #### Work Instruction Structure
 The Work Instruction within MESS has the following structure:
