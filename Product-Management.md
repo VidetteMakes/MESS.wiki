@@ -1,4 +1,4 @@
-# Phoebe Product Management Page
+# Product Management Page
 
 ## Overview
 
