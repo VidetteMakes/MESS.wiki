@@ -23,7 +23,7 @@ SQL Server requires complex passwords so you'll need to replace `ENTER_YOUR_DB_P
 ```bash
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE" -e "MSSQL_PID=Evaluation" -p 1433:1433  --name MESS_Data -d mcr.microsoft.com/mssql/server:2022-preview-ubuntu-22.04
 ```
-##### macOS Apple Silicon (M1/M2/M3) and ARM-based systems:
+##### macOS Apple Silicon (M1, etc.) and ARM-based systems:
 ```bash
 docker run --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE" -e "MSSQL_PID=developer" -p 1433:1433 --name MESS_Data -d mcr.microsoft.com/mssql/server:2022-latest
 ```
