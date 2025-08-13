@@ -1,4 +1,3 @@
-# Production Logs
 ## Overview
 The primary function of MESS is the creation of production logs, which allow for: 
 * Part labeling and tracking
