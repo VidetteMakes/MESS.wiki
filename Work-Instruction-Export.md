@@ -1,5 +1,10 @@
 # Work Instruction Export (Download)
 
+### Overview
+Below is a screenshot of the Phoebe **Work Instruction Export** Dialog Box.
+
+<img width="1662" alt="image" src="https://github.com/user-attachments/assets/265ab24c-e122-479e-89a7-251952e87afc" />
+
 NOTE: As of 4/14/2025 the following elements of the Work Instruction are not supported:
 * Rich-Text (Colors, Bold, Italic, Hyperlinks, etc.)
 * Images/media
