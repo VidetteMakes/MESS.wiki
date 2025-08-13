@@ -7,8 +7,7 @@ Below is a screenshot of the Phoebe **User Management** page.
 <img width="3024" alt="image" src="https://github.com/user-attachments/assets/92df4f3f-5006-4f19-bb54-a6cfbaebfcc1" />
 
 ## Creating Users
-Users have 5 properties: 
-* ID number
+Users have 4 properties: 
 * Email
 * Username
 * First name
