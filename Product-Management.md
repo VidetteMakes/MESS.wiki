@@ -1,6 +1,6 @@
 ## Overview
 
-The **Products** page in Phoebe is where all product records within MESS are created, versioned, and managed.
+The **Products** page is where all product records within MESS are created, versioned, and managed.
 From here, authorized users can:
 
 * Create brand new products from scratch.
@@ -8,7 +8,7 @@ From here, authorized users can:
 * Activate or deactivate products for production visibility.
 * Review all stored product information at a glance.
 
-Below is a screenshot of the Phoebe **Products** page.
+Below is a screenshot of the **Products** page.
 
 <img width="3024" alt="image" src="https://github.com/user-attachments/assets/1f4f31f5-7c9e-4398-8481-0b9f107a8478" />
 
