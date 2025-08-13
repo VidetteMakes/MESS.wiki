@@ -4,7 +4,7 @@ This will outline a tutorial on how to get the MESS application running on your 
 #### A Note on Using Docker
 For local development we have created a Dockerfile that will setup a local instance of the SQL Server database to run tests on. Of course this can be replaced by any other instance of a SQL Server database. NOTE: You may have to modify the connection string for the database if you deviate from this guide.
 
-#### Apple Silicon Users (M1/M2/M3/M4):
+#### Apple Silicon Users (M1, etc.):
 Microsoft SQL Server does not have a native ARM build, so you must run the Intel version under emulation. This is done by adding --platform linux/amd64 to your docker run command. The rest of the setup is identical.
 
 ### 1. Ensure that you have Docker **installed** and **running** on your machine.
