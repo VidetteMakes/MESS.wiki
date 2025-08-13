@@ -4,6 +4,9 @@ This will outline a tutorial on how to get the MESS application running on your 
 #### A Note on Using Docker
 For local development we have created a Dockerfile that will setup a local instance of the SQL Server database to run tests on. Of course this can be replaced by any other instance of a SQL Server database. NOTE: You may have to modify the connection string for the database if you deviate from this guide.
 
+#### Apple Silicon Users (M1/M2/M3/M4):
+Microsoft SQL Server does not have a native ARM build, so you must run the Intel version under emulation. This is done by adding --platform linux/amd64 to your docker run command. The rest of the setup is identical.
+
 ### 1. Ensure that you have Docker **installed** and **running** on your machine.
 
 Follow this guide for your desired Operating System if you currently do not have Docker installed: https://docs.docker.com/desktop/setup/install/windows-install/
@@ -19,6 +22,10 @@ SQL Server requires complex passwords so you'll need to replace `ENTER_YOUR_DB_P
 
 ```bash
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE" -e "MSSQL_PID=Evaluation" -p 1433:1433  --name MESS_Data -d mcr.microsoft.com/mssql/server:2022-preview-ubuntu-22.04
+```
+##### macOS Apple Silicon (M1/M2/M3) and ARM-based systems:
+```bash
+docker run --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=ENTER_YOUR_DB_PASSWORD_HERE" -e "MSSQL_PID=developer" -p 1433:1433 --name MESS_Data -d mcr.microsoft.com/mssql/server:2022-latest
 ```
 NOTE: SQL Server password requirements can be found [here](https://learn.microsoft.com/en-us/sql/relational-databases/security/password-policy?view=sql-server-ver17).
 
@@ -65,6 +72,11 @@ To apply these migrations run the following commands in the _MESS.Data_ project 
 ```bash
 dotnet ef database update --context ApplicationContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
 dotnet ef database update --context UserContext --startup-project ..\MESS.Blazor\MESS.Blazor.csproj
+```
+##### macOS Apple Silicon (M1/M2/M3) and ARM-based systems:
+```bash
+dotnet ef database update --context ApplicationContext --startup-project ../MESS.Blazor/MESS.Blazor.csproj
+dotnet ef database update --context UserContext --startup-project ../MESS.Blazor/MESS.Blazor.csproj
 ```
 Note: When applying database migrations, if you encounter an error saying "Invalid Object Name" you may have to run the other update command first and then try agian. 
 ### 7. Seeders
