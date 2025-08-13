@@ -1,5 +1,3 @@
-# Red Tag
-
 ## Overview
 
 The **Red Tag** component provides a printable defect tag for tracking and documenting failed production attempts.
