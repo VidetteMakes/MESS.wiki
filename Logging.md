@@ -1,4 +1,3 @@
-# Logging
 MESS uses **Serilog** for its logging. The out of box setup for MESS involves the following log locations and levels.
 All logs are written to the **Console** as well as the **Files** themselves.
 
