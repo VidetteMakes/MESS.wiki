@@ -91,16 +91,3 @@ This allows:
 
 * Centralized data handling.
 * Server communication logic to remain outside the row component.
-
----
-
-### Why This Matters
-
-This architecture:
-
-* Prevents accidental data loss in a live production environment.
-* Keeps the UI responsive while background save/delete operations complete.
-* Makes it easy to add features (e.g., more product fields) without rewriting the core save/delete workflow.
-* Encapsulates row behavior so that the main table stays clean and focused on layout.
-
----
