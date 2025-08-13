@@ -1,5 +1,3 @@
-# Product Management Page
-
 ## Overview
 
 The **Products** page in Phoebe is where all product records within MESS are created, versioned, and managed.
