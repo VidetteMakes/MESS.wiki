@@ -7,7 +7,7 @@ The primary function of MESS is the creation of production logs, which allow for
 <img width="3024" alt="image" src="https://github.com/user-attachments/assets/7ddafb1b-b084-436f-94f2-93ad98e619ee" />
 
 ## Product and Work Instruction Select
-Each product is associated with a set of work instructions. Upon selecting a product, the operator must select which set of instructions they are currently working on for their step in the assembly process. More details can be found in the [Product Management](https://github.com/SensitTechnologies/MESS/wiki/Phoebe-Product-Management) page.
+Each product is associated with a set of work instructions. Upon selecting a product, the operator must select which set of instructions they are currently working on for their step in the assembly process. More details can be found in the [Product Management](https://github.com/SensitTechnologies/MESS/wiki/Product-Management) page.
 
 ## Success/Failure Indicators
 Each work instruction step is paired with **success** and **failure** buttons that allow operators to indicate whether the step was completed successfully. If **success** is pushed, the data is saved and stored. If **failure** is pushed, operators are given the option to write a note on what went wrong and the information is saved. 
