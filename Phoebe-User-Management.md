@@ -3,7 +3,8 @@
 Technicians are permitted to create, edit, delete, and lock operators from this page. 
 
 Below is a screenshot of the Phoebe **User Management** page.
-![Screenshot 2025-05-02 133009](https://github.com/user-attachments/assets/63132f5b-b145-4d2a-9cde-de6addeec1ab)
+
+<img width="3024" alt="image" src="https://github.com/user-attachments/assets/92df4f3f-5006-4f19-bb54-a6cfbaebfcc1" />
 
 ## Creating Users
 Users have 5 properties: 
