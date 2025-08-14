@@ -1,7 +1,7 @@
 ## Overview
 Technicians are permitted to create, edit, delete, and lock operators from this page. 
 
-Below is a screenshot of the Phoebe **User Management** page.
+Below is a screenshot of the **User Management** page.
 
 <img width="3024" alt="image" src="https://github.com/user-attachments/assets/92df4f3f-5006-4f19-bb54-a6cfbaebfcc1" />
 
