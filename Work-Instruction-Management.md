@@ -4,7 +4,7 @@ The **Work Instruction Manager** page provides a complete UI for creating, editi
 
 It integrates **role-based access control**, **dynamic filtering**, **node management**, **versioning**, and **JavaScript interop** for smooth editing and navigation.
 
-Below is a screenshot of the Phoebe **Work Instruction Management** page.
+Below is a screenshot of the **Work Instruction Management** page.
 
 <img width="3024" alt="image" src="https://github.com/user-attachments/assets/20597a94-7359-4890-8905-228ee8bb4af8" />
 
