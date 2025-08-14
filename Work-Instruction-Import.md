@@ -51,11 +51,6 @@ Currently Technicians are able to edit the following fields:
 Currently MESS will not apply any CSS color attribute if the color is deemed to be **Black**. This is done since there have been scenarios where a cell will only have bold or italics applied, yet it has an arbitrary color value applied. This then disables dark/light mode for that cell in particular.
 
 ***
-#### How to Create a Work Instruction Spreadsheet for Import
-Got it — here’s the rewritten version with your requested addition placed right at the start of the **"Creating a Work Instruction Import Spreadsheet"** section.
-
----
-
 ### Creating a Work Instruction Import Spreadsheet
 
 Using a [sample spreadsheet from the MESS repository](https://github.com/SensitTechnologies/MESS/blob/7d6d1c5fa1d880b9e8014caa3e1bf54c56ed8283/templates/Cook%20Beef%20Stew.xlsx), you can edit it with any XLSX-compatible spreadsheet editor to create your own work instructions for import.
