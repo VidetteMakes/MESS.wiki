@@ -3,7 +3,7 @@
 The **Red Tag** component provides a printable defect tag for tracking and documenting failed production attempts.
 It integrates with authentication, product/work instruction context, and JavaScript printing to produce a physical red tag label containing operator, product, and defect details.
 
-Currently, printing is performed using a Brother PT-P700 label printer.
+Currently, printing is performed using a Brother PT-P700 label printer using ~1 inch/24mm laminated TZe-252 label tape.
 
 <img width="2596" alt="image" src="https://github.com/user-attachments/assets/572789e2-13b1-4e43-a6f7-7ad140504352" />
 
