@@ -1,6 +1,6 @@
 ## Overview
 
-The **WorkInstructionManager** page provides a complete UI for creating, editing, deleting, importing, and managing **Work Instructions** associated with products.
+The **Work Instruction Manager** page provides a complete UI for creating, editing, deleting, importing, and managing **Work Instructions** associated with products.
 
 It integrates **role-based access control**, **dynamic filtering**, **node management**, **versioning**, and **JavaScript interop** for smooth editing and navigation.
 
