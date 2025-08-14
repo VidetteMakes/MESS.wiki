@@ -39,6 +39,7 @@ Below is a screenshot of the **Work Instruction Management** page.
 * Creating new instructions.
 * Duplicating (“Save As”) instructions.
 * Editing product associations.
+* Allowing technicians to import pictures.
 * Importing instructions.
 * Restoring from version history.
 
