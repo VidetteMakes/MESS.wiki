@@ -42,6 +42,8 @@ Below is a screenshot of the **Work Instruction Management** page.
 * Allowing technicians to import pictures.
 * Importing instructions.
 * Restoring from version history.
+* IsActive: Boolean value dictates whether or not a Work Instruction is available to Operators.
+* Nodes: A List of Nodes, currently can only be a PartNode, or a Step and is used for ordering the Instruction dynamically.
 
 ---
 
