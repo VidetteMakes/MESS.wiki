@@ -134,6 +134,39 @@ Below is a screenshot of the **Work Instruction Management** page.
 
 ---
 
+## Actions
+
+The **Actions** of a Work Instruction are the individual items containing content for the Operator to view and interact with.
+Currently, MESS supports two types of Actions: **Step** and **Part**.
+
+### Step
+
+A **Step** is the primary Action in MESS and contains both **Primary** and **Secondary** content in text format. It also includes **Failure/Success** buttons to record the status of that step.
+
+> **Note:** These status values are saved to the database. If an Operator selects Success or Failure, deselects it, and selects again, the most recent timestamp is recorded.
+
+#### Primary Content
+
+Primary content is **always** shown to the Operator.
+
+#### Secondary Content (Optional)
+
+Secondary content—sometimes referred to as *optional*—can be shown or hidden by the Operator using an Expand/Collapse button on the Production Log creation page.
+
+Both Primary and Secondary content can include **text, images, hyperlinks**, and **rich text**.
+
+#### Operator Choices
+
+Each Step includes a Failure/Success button set for operator input.
+
+---
+
+### Part
+
+A **Part** Action contains a list of part objects where Operators can enter serial numbers for additional data collection.
+
+---
+
 ## How It Works
 
 ### Initialization
@@ -197,5 +230,3 @@ Below is a screenshot of the **Work Instruction Management** page.
 1. If instruction has production usage → show confirmation dialog.
 2. If confirmed or unused → delete all versions.
 3. Refresh lists and reset editor.
-
----
