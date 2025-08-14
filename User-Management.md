@@ -18,7 +18,7 @@ ID numbers are automatically generated when a new user template is created. Ever
 All of the properties of a user may be edited with the exception of the ID number. To do so, click the text boxes with the user's information and type in the changes. Then press the **save changes** button.
 
 ## Operators vs. Technicians
-There are two roles that can be assigned to users. **Operators** are basic users that are only allowed to access the login and production log pages. **Technicians** are permitted to access Phoebe and its administrative abilities.
+There are two roles that can be assigned to users. **Operators** are basic users that are only allowed to access the login and production log pages. **Technicians** are permitted to access administrative abilities.
 
 ## Deleting Users
 Deleting a user deletes the information in the database relating to that user, which may compromise traceability purposes. As a result, it is recommended that you lock a user rather than deleting them if their access to the MESS software needs to be removed.
