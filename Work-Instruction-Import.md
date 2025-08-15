@@ -57,6 +57,6 @@ The Work Instruction Spreadsheet within MESS has the following structure:
 * **Version History ID**: Optional integer field that can be used to link this work instruction to an already existing version history chain. Leave blank if unsure. 
 ***
 #### Known Limitations
-* 
+* Spreadsheet Import does not currently allow the aspect to Support Importing Spreadsheets with Multiple Associated Products
 
 ***
