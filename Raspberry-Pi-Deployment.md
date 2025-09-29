@@ -36,7 +36,9 @@ To Install .NET
 
 After installing dotnet, you will want to include it in your system path. To do this, we can run these commands to append the pathing information to our `.bashrc`.
 
-`echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc`
+```bash 
+echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc
+```
 
 `echo 'export PATH=$PATH:$HOME/.dotnet' >> ~/.bashrc`
 
