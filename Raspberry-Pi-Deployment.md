@@ -15,11 +15,17 @@ If you would like easy remote access to your Pi from anywhere in the world with 
 ### 4. Update Raspberry Pi Packages
 Before installing dependencies for MESS, we must update all packages on the system. You can use these commands...
 
-`sudo apt update`
+```bash
+sudo apt update
+```
 
-`sudo apt full-upgrade`
+```bash
+sudo apt full-upgrade
+```
 
-`sudo apt autoremove`
+```bash
+sudo apt autoremove
+```
 
 If prompted to reboot during these updates, it is recommended to do so.
 
@@ -28,11 +34,15 @@ For this deployment setup, we will assume that you would like to run your MESS w
 
 To Install Docker
 
-`sudo apt install docker.io`
+```bash
+sudo apt install docker.io
+```
 
 To Install .NET
 
-`curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel STS`
+```bash
+curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel STS
+```
 
 After installing dotnet, you will want to include it in your system path. To do this, we can run these commands to append the pathing information to our `.bashrc`.
 
@@ -40,16 +50,22 @@ After installing dotnet, you will want to include it in your system path. To do 
 echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc
 ```
 
-`echo 'export PATH=$PATH:$HOME/.dotnet' >> ~/.bashrc`
+```bash
+echo 'export PATH=$PATH:$HOME/.dotnet' >> ~/.bashrc
+```
 
 To apply the .bashrc changes to our current shell session run
 
-`source ~/.bashrc`
+```bash
+source ~/.bashrc
+```
 
 ### 6. Download MESS
 To ensure compatibility with the auto-update script, run this command to the latest version of MESS into your home directory.
 
-`git clone https://github.com/SensitTechnologies/MESS.git`
+```bash
+git clone https://github.com/SensitTechnologies/MESS.git
+```
 
 
 
