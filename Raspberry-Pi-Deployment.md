@@ -67,6 +67,20 @@ To ensure compatibility with the auto-update script, run this command to the lat
 git clone https://github.com/SensitTechnologies/MESS.git
 ```
 
+### 7. Set the Repository Directory as Safe for Git
+To allow git to work properly with the files created by root from the update script, run this command.
+```bash
+sudo git config --global --add safe.directory ~/MESS
+```
+### 8. Update `~/MESS/deployment-resources/raspberry-pi/.env`
+Inside this file you should see...
+```dotenv
+ASPNETCORE_ENVIRONMENT=Production
+ConnectionStrings__MESSConnection=Server=YOUR_CONNECTION_STRING_GOES_HERE
+```
+**Remember to populate your database connection string in this file.** Otherwise, the web server will be unable to connect to your database. To see how you can setup a SQL Server database in a docker container (not recommended for full production scenarios but good for testing) visit the [local deployment wiki page](https://github.com/SensitTechnologies/MESS/wiki/Local-Development).
+
+
 
 
 
