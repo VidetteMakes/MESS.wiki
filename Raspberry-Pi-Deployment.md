@@ -1,6 +1,8 @@
 # Deploying MESS on a Raspberry Pi
 This setup assumes that you already have a Microsoft SQL Server database for MESS up and running. For information on how to setup Microsoft SQL Server for production, visit [here](https://learn.microsoft.com/en-us/sql/database-engine/install-windows/install-sql-server?view=sql-server-ver17).
 
+If you are looking to deploy MESS without a docker container for the web server and with **Nginx**, visit the [deployment](https://github.com/SensitTechnologies/MESS/wiki/Deployment) wiki page.
+
 ### 1. Flash an  SD Card with the latest 64 bit Raspberry Pi OS.
 This can be done in any way you wish, although the simplest way to do so is with the [Raspberry Pi Imager](https://www.raspberrypi.com/software/). All variants of the OS (the standard install, install with additional recommended software, or the Lite version ) will all work. The Raspberry Pi Imager software conveniently allows you to set a custom username, hostname, and password. Like always, remember to take note of what you choose for these.
 
@@ -80,8 +82,63 @@ ConnectionStrings__MESSConnection=Server=YOUR_CONNECTION_STRING_GOES_HERE
 ```
 **Remember to populate your database connection string in this file.** Otherwise, the web server will be unable to connect to your database. To see how you can setup a SQL Server database in a docker container (not recommended for full production scenarios but good for testing) visit the [local deployment wiki page](https://github.com/SensitTechnologies/MESS/wiki/Local-Development).
 
+### 9. Make the `mess-update.sh` Script Executable
+Run this chmod command to make the update script executable.
+```bash
+chmod +x ~/MESS/deployment-resources/raspberry-pi/update-mess.sh
+```
 
+### 10. Set up a Cron Job for the Script
+To run the mess-update script on a schedule, you can set up a cron job.
 
+Run
+```bash
+sudo crontab -e
+```
+Then, append a line like this to the end of the file. **Remember to replace YOUR-USERNAME with your actual username.**
+```cron
+59 23 * * 1-4 /home/YOUR-USERNAME/MESS/deployment-resources/raspberry-pi/update-mess.sh >> /home/YOUR-USERNAME/MESS/deployment-resources/raspberry-pi/update.log 2>&1
+```
 
+### 11. Set up Logrotate to Manage Deployment Logs
+Using **logrotate** to manage logs for deployments allows the automated pruning of logs so they don't pile up.
 
+To set this up, first create a config file for the deployment script logs.
+```bash
+sudo nano /etc/logrotate.d/mess-update
+```
+Inside your text editor, add this. 
+```conf
+/home/YOUR-USERNAME/MESS/deployment-resources/raspberry-pi/update-mess.sh update.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    create 644 admin admin
+}
+```
 
+**For those curious, here is a breakdown of the options...**
+
+`weekly` → Rotate once per week (other options: `daily`, `monthly`).
+
+`rotate 4` → Keep the last 4 rotated logs; older ones are deleted automatically.
+
+`compress` → Compress old logs with gzip.
+
+`missingok` → Don’t fail if the log file doesn’t exist yet.
+
+`notifempty` → Don’t rotate if the log is empty.
+
+`create 644 user group` → After rotation, create a new log file with these permissions.
+
+**(Optional)** If you would like to do a dry run of your log rotation setup for deployments (without actually rotating the logs), you can run the command below.
+```bash
+sudo logrotate -d /etc/logrotate.d/mess-update
+```
+
+**Important Note:** By default, `logrotate` runs via a cron job daily (`/etc/cron.daily/logrotate`). It will check your config and rotate weekly or as configured.
+
+### Deployment Completed!
+At this point you should have MESS running on your Raspberry Pi (or other Unix based machine). Congratulations!
