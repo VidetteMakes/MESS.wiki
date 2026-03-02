@@ -17,7 +17,7 @@ cat /etc/*ease
 
 
 #### .NET Setup
-Currently MESS utilizes .NET 9.0.200 as of 4/21/2025
+Currently MESS utilizes .NET 10 as of 3/2/2026
 
 ##### Note: The SDK installs both the SDK itself and the **runtime**. If you are developing MESS ensure the SDK is installed. If you are only deploying the application install either the SDK or only the **ASP.NET Core Runtime**
 
