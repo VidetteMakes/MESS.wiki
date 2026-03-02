@@ -148,10 +148,10 @@ Note: If you are building on a separate machine leave out the *-o /var/www/mess*
 dotnet publish --configuration Release -o /var/www/mess
 ```
 
-This will build MESS for production. It will store the build files (including the dll) in the following directory: MESS/MESS/MESS.Blazor/bin/Release/net9.0/publish
+This will build MESS for production. It will store the build files (including the dll) in the following directory: MESS/MESS/MESS.Blazor/bin/Release/net10.0/publish
 
 ### 3. Copy build output (Optional if you are not building on the hosting machine)
-After running the production build, you will need to copy the entirety of the /bin/Release/net9.0/publish directory to a directory within /var/www/
+After running the production build, you will need to copy the entirety of the /bin/Release/net10.0/publish directory to a directory within /var/www/
 
 The command will look something along the lines of:
 NOTE: Some of the following commands may require sudo privileges.
@@ -159,7 +159,7 @@ NOTE: Some of the following commands may require sudo privileges.
 ```bash
 mkdir /var/www/MESS_PRODUCTION
 
-cp /MESS/MESS/MESS.Blazor/bin/Release/net9.0/publish /var/www/MESS_PRODUCTION
+cp /MESS/MESS/MESS.Blazor/bin/Release/net10.0/publish /var/www/MESS_PRODUCTION
 ```
 
 ### Systemd Service File (Optional)
